@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+  color: #303c32;
+  background: #fafbf7;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --accent: #70845d;
+  --accent-dark: #526741;
+  --tint: #e9eddf;
+  --radius: 16px;
+}
+:root[data-color=indigo] { --accent: #7172bd; --accent-dark: #5252a0; --tint: #e8e7f3; background: #fafafe; }
+:root[data-color=terracotta] { --accent: #b6765d; --accent-dark: #99563e; --tint: #f1e4da; background: #fdfaf7; }
+:root[data-style=sharp] { --radius: 2px; }
+:root[data-style=editorial] { --radius: 0px; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.site-header, .site-footer { display: flex; justify-content: space-between; align-items: center; }
+.site-header { padding: 28px 6%; border-bottom: 1px solid #303c3210; }
+.site-logo { font-size: 28px; font-weight: 600; letter-spacing: -1.4px; }
+.site-logo span { font-size: 10px; vertical-align: super; margin-left: 5px; color: var(--accent); }
+.nav-link { font-size: 10px; color: #727e6b; }
+.nav-link span { margin-left: 15px; }
+main { padding: 0 6%; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: 52px 0 48px; }
+.eyebrow { color: var(--accent); font-size: 8px; letter-spacing: 1.5px; }
+h1 { font-size: clamp(25px, 3.6vw, 48px); font-weight: 500; line-height: 1.6; letter-spacing: 1px; margin: 18px 0; }
+.hero p, dialog p { font-size: 10px; line-height: 2.2; color: #8b9584; }
+.primary-button { display: inline-flex; align-items: center; gap: 35px; background: var(--accent); border: 1px solid var(--accent); color: white; padding: 13px 18px; border-radius: var(--radius); font-size: 10px; margin-top: 18px; }
+.primary-button:hover { filter: brightness(.94); }
+:root[data-button=outline] .primary-button { background: transparent; color: var(--accent-dark); }
+:root[data-button=soft] .primary-button { background: var(--tint); border-color: transparent; color: var(--accent-dark); }
+.hero-art { position: relative; background: var(--tint); border-radius: var(--radius); min-height: 330px; display: grid; place-items: center; overflow: hidden; }
+.art-caption, .art-index { position: absolute; font-size: 7px; letter-spacing: 1.5px; color: var(--accent-dark); }
+.art-caption { top: 24px; left: 24px; }
+.art-index { right: 24px; bottom: 24px; }
+.sculpture { width: 185px; height: 185px; border: 43px solid var(--accent); border-radius: 50%; opacity: .62; transform: rotate(-25deg) skew(-12deg); box-shadow: 15px 25px 0 #303c320a; }
+.sculpture::after { content: ''; position: absolute; width: 70px; height: 80px; background: var(--tint); bottom: -47px; right: -35px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 22px; }
+.section-title h2 { font-size: 20px; font-weight: 500; letter-spacing: -.5px; margin: 0; }
+.section-title>span { color: #9ba591; font-size: 8px; }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.work-art { position: relative; height: 190px; border-radius: var(--radius); overflow: hidden; padding: 28px; display: flex; align-items: center; }
+.work-art span { font-size: 40px; position: relative; z-index: 1; letter-spacing: -2px; }
+.brand-art { background: #e5e9dd; color: #5a6d4a; }
+.brand-art span { font-family: Georgia, serif; font-size: 55px; }
+.brand-art i { position: absolute; background: #b5c5a3; width: 150px; height: 150px; right: -25px; bottom: -55px; border-radius: 50% 50% 0 0; transform: rotate(-25deg); }
+.product-art { background: #e9e5de; color: #62675a; }
+.product-art span { font-size: 33px; line-height: 1.05; }
+.product-art i { position: absolute; width: 95px; height: 135px; background: #c6cab9; border-radius: 50px 50px 5px 5px; transform: rotate(20deg); right: 25px; bottom: -25px; }
+.work-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 0; }
+.work-meta h3 { font-size: 10px; font-weight: 500; margin: 0; }
+.work-meta>span { font-size: 7px; color: #99a08f; }
+.work-card:hover .work-art { filter: brightness(.97); }
+.site-footer { margin: 35px 6% 0; border-top: 1px solid #303c3210; padding: 20px 0; color: #9ba591; font-size: 8px; }
+:root[data-style=editorial] h1, :root[data-style=editorial] h2, :root[data-style=editorial] h3 { font-family: Georgia, 'Noto Sans JP', serif; }
+:root[data-style=editorial] .hero { border-bottom: 1px solid #303c3230; margin-bottom: 30px; }
+:root[data-layout=list] .work-grid { grid-template-columns: 1fr; }
+:root[data-layout=list] .work-card { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; border-top: 1px solid #303c3210; padding-top: 18px; }
+:root[data-layout=list] .work-art { height: 115px; }
+:root[data-layout=list] .work-art span { font-size: 30px; }
+:root[data-layout=list] .work-meta { padding: 0; }
+dialog { border: 1px solid #303c3220; padding: 40px; border-radius: var(--radius); background: #fafbf7; color: #303c32; width: 370px; max-width: calc(100vw - 32px); }
+dialog::backdrop { background: #303c3270; backdrop-filter: blur(4px); }
+dialog h2 { font-size: 25px; line-height: 1.6; font-weight: 500; }
+.close-dialog { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: #8b9584; font-size: 25px; }
+@media (max-width: 600px) {
+  .site-header { padding: 22px 7%; }
+  main { padding: 0 7%; }
+  .hero { grid-template-columns: 1fr; gap: 30px; padding: 35px 0; }
+  h1 { font-size: 32px; margin: 16px 0; }
+  .hero-art { min-height: 270px; }
+  .hero-copy { padding-bottom: 10px; }
+  .work-grid { grid-template-columns: 1fr; gap: 14px; }
+  .work-meta h3 { font-size: 11px; }
+  .site-footer { margin-left: 7%; margin-right: 7%; }
+  :root[data-layout=list] .work-card { grid-template-columns: 100px 1fr; gap: 14px; }
+  :root[data-layout=list] .work-art { height: 100px; padding: 12px; }
+  :root[data-layout=list] .work-art span { font-size: 23px; }
+  :root[data-layout=list] .work-meta { display: block; }
+  :root[data-layout=list] .work-meta>span { display: block; margin-top: 10px; }
+}
